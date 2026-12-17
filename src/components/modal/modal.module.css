@@ -1,0 +1,140 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 99999;
+}
+
+.modal {
+  position: relative;
+
+  width: 390px;
+  padding: 28px;
+
+  background: white;
+  border-radius: 18px;
+
+  text-align: center;
+
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.22);
+
+  animation: show 0.18s ease;
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+  border: none;
+
+  background: #f8fafc;
+  color: #64748b;
+
+  display: grid;
+  place-items: center;
+
+  cursor: pointer;
+}
+
+.iconWrap {
+  width: 64px;
+  height: 64px;
+
+  margin: 0 auto 18px;
+
+  border-radius: 50%;
+
+  background: #fee2e2;
+  color: #dc2626;
+
+  display: grid;
+  place-items: center;
+}
+
+.modal h2 {
+  margin: 0;
+
+  font-size: 20px;
+  color: #0f172a;
+}
+
+.modal p {
+  margin: 12px 0 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+
+  margin-top: 28px;
+}
+
+.actions button {
+  flex: 1;
+
+  height: 42px;
+
+  border-radius: 10px;
+  border: none;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.cancel {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.delete {
+  background: #dc2626;
+  color: white;
+}
+
+.delete:hover {
+  background: #b91c1c;
+}
+
+.toggle {
+  background: #1cb95d;
+  color: white;
+}
+
+.toggle:hover {
+  background: #1cb95d;
+}
+
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

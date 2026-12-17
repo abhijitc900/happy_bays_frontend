@@ -1,0 +1,341 @@
+.shiftReportPage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filterCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 16px 16px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  margin-bottom: 10px;
+}
+.reportTableCardOuter{
+  flex: 1;
+  overflow: auto;
+  padding-right: 5px;
+}
+.filterRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filterLabel {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.segmentGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f1f5f9;
+  border-radius: 9px;
+  padding: 3px;
+}
+
+.segmentBtn {
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  padding: 0 13px;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.segmentActive {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+.monthYearGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.monthYearGroup select,
+.serviceSelect,
+.dateInput {
+  height: 34px;
+  border: 1px solid #d8dee8;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+  padding: 0 12px;
+  outline: none;
+}
+
+.monthYearGroup select:first-child {
+  width: 112px;
+}
+
+.monthYearGroup select:last-child {
+  width: 74px;
+}
+
+.serviceSelect {
+  width: 138px;
+}
+
+.dateInput {
+  width: 150px;
+}
+
+.reportTitle {
+  margin: 14px 0 0;
+  color: #0f2942;
+  font-size: 15px;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.reportTableCard {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.reportTable {
+  width: 100%;
+  min-width: 100%;
+  border-collapse: collapse;
+  color: #0b2848;
+}
+
+.reportTable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #1f3567;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-align: left;
+  padding: 13px 16px;
+}
+
+.reportTable thead th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.reportTable thead th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.reportTable tbody td {
+  border-bottom: 1px solid #edf1f6;
+  padding: 13px 16px;
+  font-size: 12px;
+  vertical-align: top;
+}
+
+.reportTable tbody tr:hover {
+  background: #f8fafc;
+}
+
+.packageList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.35;
+}
+
+.packageList strong {
+  color: #001d3d;
+}
+
+.rightText {
+  text-align: right !important;
+}
+
+.centerText {
+  text-align: center !important;
+}
+
+.empBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 18px;
+  border-radius: 5px;
+  background: #f1f3f7;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.dash {
+  color: #94a3b8;
+}
+
+.emptyCell {
+  text-align: center;
+  color: #64748b;
+  font-size: 14px !important;
+  padding: 40px 16px !important;
+}
+
+.reportTable tfoot td {
+  border-top: 1px solid #dfe5ee;
+  background: #ffffff;
+  padding: 13px 16px;
+  font-size: 12px;
+}
+
+.summaryRow td {
+  color: #64748b;
+}
+
+.summaryLines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summaryLines div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 50px;
+}
+
+.summaryLines span {
+  color: #64748b;
+}
+
+.summaryLines strong {
+  min-width: 95px;
+  color: #0b2848;
+  text-align: right;
+}
+
+.totalRevenueRow td {
+  background: #1f3567 !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  padding: 16px !important;
+}
+
+.totalRevenueRow td:nth-child(2) {
+  color: #ffd84d !important;
+  font-size: 17px !important;
+}
+
+.skeleton,
+.skeletonSmall,
+.skeletonLarge,
+.skeletonSmallRight,
+.skeletonBadge {
+  display: block;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #eef2f7, #f8fafc, #eef2f7);
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.2s ease-in-out infinite;
+}
+
+.skeleton {
+  width: 90px;
+}
+
+.skeletonSmall {
+  width: 62px;
+}
+
+.skeletonLarge {
+  width: 280px;
+}
+
+.skeletonSmallRight {
+  width: 80px;
+  margin-left: auto;
+}
+
+.skeletonBadge {
+  width: 24px;
+  height: 18px;
+  margin: 0 auto;
+  border-radius: 5px;
+}
+
+.selectedServiceLabel {
+  color: #94a3b8;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.skeletonPackageCell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeletonEmpWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes skeletonPulse {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .filterRow {
+    align-items: stretch;
+  }
+
+  .filterGroup,
+  .serviceSelect,
+  .dateInput {
+    width: 100%;
+  }
+
+  .monthYearGroup {
+    width: 100%;
+  }
+
+  .monthYearGroup select {
+    width: 50% !important;
+  }
+
+  .segmentGroup {
+    width: 100%;
+  }
+
+  .segmentBtn {
+    flex: 1;
+  }
+
+  .reportTableCard {
+    max-height: none;
+  }
+  .reportTableCardOuter{flex: initial; overflow: initial; padding-right: 0px;}
+  
+}

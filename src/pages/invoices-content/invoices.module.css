@@ -1,0 +1,656 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 12px;
+  padding: 15px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #f4f7fb;
+}
+
+/* ─── Header card ─────────────────────────────────────────────────────────── */
+.headerCard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+  font-family: var(--font-barlow);
+  padding: 15px 16px;
+}
+
+/* ─── Tabs ────────────────────────────────────────────────────────────────── */
+.tabBar {
+  display: flex;
+  gap: 0;
+  padding: 1px 16px;
+  border-top: 1px solid #ebf0f5;
+  overflow-y: auto;
+  white-space: nowrap;
+}
+
+.tab {
+  padding: 10px 18px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1.5px;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: #1e293b;
+  border-color: #ddd;
+}
+
+.tabActive {
+  color: #c81c30;
+  border-bottom-color: #c81c30;
+  font-weight: 600;
+}
+
+/* ─── Content area ────────────────────────────────────────────────────────── */
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.tableWrapOuter {
+  flex: 1;
+  overflow: auto;
+  padding-right: 5px;
+}
+/* ─── Search card ─────────────────────────────────────────────────────────── */
+.searchCard {
+  background: #ffffff;
+  border: 1px solid #e1e7ef;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.searchHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.searchTitle {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 11px;
+  font-family: var(--font-barlow);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.clearBtn {
+  border: none;
+  background: transparent;
+  color: #c81c30;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.clearBtn:hover {
+  text-decoration: underline;
+}
+
+.filterGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.filterField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filterField span {
+  color: #99a1af;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.filterField input {
+  width: 100%;
+  height: 34px;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #1e293b;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.filterField input:focus {
+  border-color: #c81c30;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(200, 28, 48, 0.08);
+}
+
+/* ─── Invoice table card ──────────────────────────────────────────────────── */
+.tableCard {
+  background: #ffffff;
+  border: 1px solid #e1e7ef;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.tableTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 0;
+}
+
+.tableTop p {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.invoiceTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 980px;
+}
+
+.invoiceTable th {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: left;
+  padding: 12px 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #eef2f7;
+  background: #ffffff;
+  white-space: nowrap;
+}
+
+.invoiceTable td {
+  color: #364153;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.invoiceTable tbody tr:hover {
+  background: #f8fafc;
+}
+
+.invoiceTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.invoiceTable td strong {
+  font-weight: 500;
+}
+
+/* ─── Table badges/text ───────────────────────────────────────────────────── */
+.serviceBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2f7;
+  color: #475569;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.invoiceTable td strong.moneyText {
+  color: #020617;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.monoText {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: #475569 !important;
+  letter-spacing: 0.02em;
+}
+
+/* ─── Actions ─────────────────────────────────────────────────────────────── */
+.actionGroup {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.actionBtn,
+.nextBtn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.actionBtn:hover,
+.nextBtn:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.nextBtn {
+  color: #cbd5e1;
+}
+.actionGroup .actionBtn.actionEditBtn:hover {
+  color: #e17100;
+}
+.actionGroup .actionBtn.actionInvoiceBtn:hover {
+  color: #00a63e;
+}
+.actionGroup .actionBtn.actionTrashEditBtn:hover {
+  color: #fb2c36;
+}
+
+/* ─── Empty/loading ───────────────────────────────────────────────────────── */
+.emptyCell {
+  text-align: center;
+  color: #94a3b8 !important;
+  padding: 34px 16px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* ─── Pagination ──────────────────────────────────────────────────────────── */
+.paginationBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid #eef2f7;
+  background: #ffffff;
+}
+
+.paginationBar button {
+  border: 1px solid #dbe2ea;
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.paginationBar button:hover:not(:disabled) {
+  border-color: #c81c30;
+  color: #c81c30;
+}
+
+.paginationBar button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.paginationBar span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sortButton {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sortButton:hover {
+  color: #c81c30;
+}
+
+.sortActive {
+  color: #c81c30;
+}
+
+.sortIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+  opacity: 0.8;
+}
+
+.clickableRow {
+  cursor: pointer;
+}
+
+.clickableRow:hover {
+  background: #f8fafc;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.editInvoiceModal {
+  width: min(1110px, 100%);
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e1e7ef;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  padding: 18px 18px 18px;
+}
+
+.editModalTitle {
+  margin: 0 0 18px;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.editFormGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-bottom: 14px;
+}
+
+.editField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editField span,
+.discountLabel {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.editField input {
+  height: 40px;
+  width: 100%;
+  border: 1px solid #cfd8e3;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 0 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.editField input::placeholder {
+  color: #94a3b8;
+}
+
+.editField input:focus {
+  border-color: #c81c30;
+  box-shadow: 0 0 0 3px rgba(200, 28, 48, 0.08);
+}
+
+.discountBlock {
+  margin-bottom: 22px;
+}
+
+.discountRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.discountToggle {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #cfd8e3;
+  border-radius: 9px;
+  overflow: hidden;
+  height: 40px;
+}
+
+.discountTypeBtn {
+  width: 34px;
+  height: 40px;
+  border: none;
+  border-right: 1px solid #cfd8e3;
+  background: #ffffff;
+  color: #0c3155;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.discountTypeBtn:last-child {
+  border-right: none;
+}
+
+.discountTypeActive {
+  background: #f1f5f9;
+}
+
+.discountInput {
+  width: 95px;
+  height: 40px;
+  border: 1px solid #cfd8e3;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+}
+
+.discountInput:focus {
+  border-color: #c81c30;
+  box-shadow: 0 0 0 3px rgba(200, 28, 48, 0.08);
+}
+
+.editActionRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.saveInvoiceBtn {
+  min-width: 74px;
+  height: 34px;
+  border: none;
+  border-radius: 9px;
+  background: #c81c30;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.saveInvoiceBtn:hover {
+  background: #ad1426;
+}
+
+.cancelInvoiceBtn {
+  min-width: 92px;
+  height: 34px;
+  border: 1px solid #cfd8e3;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cancelInvoiceBtn:hover {
+  background: #f8fafc;
+}
+
+.fieldError {
+  color: #c81c30;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.formError {
+  margin: 0 0 12px;
+  color: #c81c30;
+  background: rgba(200, 28, 48, 0.08);
+  border: 1px solid rgba(200, 28, 48, 0.18);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.saveInvoiceBtn:disabled,
+.cancelInvoiceBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .editFormGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .editInvoiceModal {
+    padding: 16px;
+  }
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 991px) {
+  .filterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 12px;
+  }
+
+  .title {
+    font-size: 16px;
+    padding: 10px 16px;
+  }
+
+  .searchCard {
+    padding: 14px;
+  }
+
+  .invoiceTable th,
+  .invoiceTable td {
+    padding: 12px;
+  }
+  .page {
+    overflow: auto;
+  }
+  .tableWrapOuter {
+    overflow: initial;
+    padding: 0px;
+  }
+  .content {
+    padding-right: 5px;
+    overflow: auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .tab {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+
+  .filterGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .searchHeader {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .paginationBar {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}

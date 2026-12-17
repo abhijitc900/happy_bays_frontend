@@ -1,0 +1,650 @@
+.page {
+  --db-border: #e3e6ec;
+  --db-text: #0f172a;
+  --db-muted: #64748b;
+  --db-blue: #2f4fe0;
+  --db-amber-border: #f5d547;
+  --db-amber-bg: #fffbe6;
+  --db-amber-text: #b45309;
+  /* Height of your top bar. Adjust if it is not 48px. */
+  --db-topbar-h: 48px;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  height: calc(100vh - var(--db-topbar-h));
+  height: calc(100dvh - var(--db-topbar-h));
+  color: var(--db-text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Header card ---------- */
+.headerCard {
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid var(--db-border);
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px 14px;
+}
+
+.titleBlock {
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.titleIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #e8eefc;
+  color: var(--db-blue);
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--db-muted);
+}
+
+.dateControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.iconBtn,
+.todayBtn {
+  height: 32px;
+  border: 1px solid var(--db-border);
+  background: #fff;
+  border-radius: 10px;
+  color: #475569;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.iconBtn {
+  width: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.todayBtn {
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+.iconBtn:hover,
+.todayBtn:hover {
+  background: #f1f5f9;
+}
+
+.dateInput {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--db-border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--db-text);
+  background: #fff;
+}
+
+.iconBtn:focus-visible,
+.todayBtn:focus-visible,
+.dateInput:focus-visible,
+.openBtn:focus-visible {
+  outline: 2px solid var(--db-blue);
+  outline-offset: 2px;
+}
+
+.statsBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 10px 20px;
+  background: #f8fafc;
+  border-top: 1px solid var(--db-border);
+  font-size: 11px;
+  color: var(--db-muted);
+}
+
+.statsDay {
+  font-size: 12px;
+  color: var(--db-text);
+}
+
+.divider {
+  width: 1px;
+  height: 14px;
+  background: var(--db-border);
+}
+
+.stat b {
+  color: var(--db-text);
+  font-weight: 700;
+}
+
+.stat .statBlue,
+.statBlue {
+  color: var(--db-blue);
+}
+
+/* ---------- Appointment list ---------- */
+.list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* Default card: NEUTRAL (grey) */
+.card {
+  display: flex;
+  background: #fff;
+  border: 1px solid var(--db-border);
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Default time column: NEUTRAL (grey) */
+.timeCol {
+  flex: 0 0 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #f8fafc;
+  border-right: 1px solid var(--db-border);
+  padding: 12px 8px;
+}
+
+.time {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.timeLabel {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bodyTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.bodyInfo {
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.customer {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.serviceBadge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #e8eefc;
+  color: #334155;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--db-muted);
+}
+
+.metaPickup::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.openBtn {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--db-border);
+  border-radius: 10px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--db-text);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.openBtn:hover {
+  background: #f1f5f9;
+}
+
+/* ---------- Notes ---------- */
+.notes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.notesTwo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.customerNote,
+.appointmentNote {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  min-width: 0;
+  background: #f8fafc;
+  border: 1px solid var(--db-border);
+}
+
+.noteHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.noteTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.warnIcon {
+  color: var(--db-amber-text);
+}
+
+.apptTitle {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--db-blue);
+}
+
+.highlightLabel {
+  color: #99a1af;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.noteText {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.noteFoot {
+  font-size: 9px;
+  color: #94a3b8;
+}
+
+/* ---------- Service badges ---------- */
+/* PPF - same colours as Appointment Note */
+.servicePpf {
+  background: #f1f5f9;
+  color: #2f4fe0;
+  border: 1px solid #e3e6ec;
+}
+
+/* Window Tinting - orange */
+.serviceWindowTinting {
+  background: #fffbe6;
+  color: #b45309;
+  border: 1px solid #f5d547;
+}
+
+/* ---------- Highlighted state ----------
+   Applied only when a customer OR appointment note has is_highlighted = true */
+.card.highlightedCard {
+  border: 1px solid var(--db-amber-border);
+}
+
+.timeCol.highlightedTimeCol {
+  background: var(--db-amber-bg);
+  border-right: 1px solid var(--db-amber-border);
+}
+
+/* The highlighted note box itself */
+.customerNote.highlightedNote,
+.appointmentNote.highlightedNote {
+  background: #fffdf2;
+  border: 1px solid var(--db-amber-border);
+}
+
+.highlightedNote .noteText {
+  color: var(--db-text);
+}
+
+/* ---------- Empty state (matches Figma) ---------- */
+.emptyCard {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 208px;
+  padding: 32px 16px;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed #d5dbe5;
+  border-radius: 14px;
+}
+
+.emptyIcon {
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--db-muted);
+}
+
+.emptySub {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #94a3b8;
+}
+
+/* ---------- Error state ---------- */
+.errorState {
+  flex-shrink: 0;
+  padding: 24px 16px;
+  text-align: center;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+  color: #b91c1c;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 991px) {
+  .page {
+    height: auto;
+  }
+
+  .list {
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .notesTwo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .page {
+    padding: 12px;
+  }
+
+  .headerTop {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+
+  .dateControls {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  .dateInput {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .statsBar {
+    padding: 10px 16px;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .statsDay {
+    flex-basis: 100%;
+  }
+
+  .card {
+    flex-direction: column;
+  }
+
+  .timeCol {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 10px 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--db-border);
+  }
+
+  .timeCol.highlightedTimeCol {
+    border-right: none;
+    border-bottom: 1px solid var(--db-amber-border);
+  }
+
+  .body {
+    padding: 14px 16px 16px;
+  }
+
+  .bodyTop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .openBtn {
+    width: 100%;
+  }
+
+  .customer {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Skeleton loading ---------- */
+.skeletonTime,
+.skeletonSmall,
+.skeletonName,
+.skeletonBadge,
+.skeletonMeta,
+.skeletonButton,
+.skeletonNoteTitle,
+.skeletonNoteText,
+.skeletonNoteTextShort,
+.skeletonNoteFooter {
+  background: linear-gradient(90deg, #eeeeee 25%, #f7f7f7 50%, #eeeeee 75%);
+  background-size: 200% 100%;
+  animation: dailyBriefShimmer 1.5s infinite linear;
+  border-radius: 6px;
+}
+
+.skeletonTime {
+  width: 65px;
+  height: 20px;
+  margin-bottom: 7px;
+}
+
+.skeletonSmall {
+  width: 48px;
+  height: 12px;
+}
+
+.skeletonName {
+  width: 160px;
+  height: 20px;
+}
+
+.skeletonBadge {
+  width: 75px;
+  height: 22px;
+}
+
+.skeletonMeta {
+  width: 100px;
+  height: 13px;
+}
+
+.skeletonButton {
+  width: 145px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.skeletonNote {
+  padding: 14px;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeletonNoteTitle {
+  width: 110px;
+  height: 14px;
+}
+
+.skeletonNoteText {
+  width: 100%;
+  height: 13px;
+}
+
+.skeletonNoteTextShort {
+  width: 65%;
+  height: 13px;
+}
+
+.skeletonNoteFooter {
+  width: 150px;
+  height: 11px;
+  margin-top: 3px;
+}
+
+@keyframes dailyBriefShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonTime,
+  .skeletonSmall,
+  .skeletonName,
+  .skeletonBadge,
+  .skeletonMeta,
+  .skeletonButton,
+  .skeletonNoteTitle,
+  .skeletonNoteText,
+  .skeletonNoteTextShort,
+  .skeletonNoteFooter {
+    animation: none;
+  }
+}

@@ -1,0 +1,116 @@
+/* Quote-only additions. Everything else comes from invoices.module.css. */
+
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: #c8102e;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.addBtn:hover {
+  background: #a50d26;
+}
+
+.addBtn:focus-visible {
+  outline: 2px solid #c8102e;
+  outline-offset: 2px;
+}
+
+/* Keeps columns readable; the table scrolls sideways on small screens */
+.quoteTable {
+  min-width: 860px;
+}
+
+.customerName {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.customerPhone {
+  margin-top: 2px;
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.dateText {
+  color: #64748b;
+  white-space: nowrap;
+}
+
+/* Service tags: compound selectors win over .serviceBadge from invoices.module.css */
+.serviceTag.detailing {
+  background: #eef2f7;
+  color: #475569;
+}
+
+.serviceTag.ppf {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.serviceTag.tinting {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.serviceTag {
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.clickableRow,
+.clickableRow td,
+.clickableRow td * {
+  cursor: pointer;
+}
+.quoteNumber {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.quoteTable td .quoteNumber {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 190px;
+  text-align: center;
+}
+
+.emptyIcon {
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.emptyText {
+  margin: 0;
+  font-size: 12px;
+  color: #94a3b8;
+}

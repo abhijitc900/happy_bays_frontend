@@ -1,0 +1,537 @@
+.page {
+  --nq-border: #e3e6ec;
+  --nq-text: #0f172a;
+  --nq-muted: #94a3b8;
+  --nq-label: #8a94a6;
+  --nq-red: #c8102e;
+  --nq-red-dark: #a50d26;
+  --nq-blue: #2563eb;
+  --nq-field-bg: #f8fafc;
+
+  box-sizing: border-box;
+  padding: 16px;
+  color: var(--nq-text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+.headerCard,
+.card {
+  background: #fff;
+  border: 1px solid var(--nq-border);
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.headerCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--nq-text);
+  cursor: pointer;
+}
+
+.backBtn:hover {
+  background: #f1f5f9;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--nq-muted);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cancelBtn,
+.createBtn {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.cancelBtn {
+  border: 1px solid var(--nq-border);
+  background: #fff;
+  color: var(--nq-text);
+}
+
+.cancelBtn:hover {
+  background: #f1f5f9;
+}
+
+.createBtn {
+  border: none;
+  background: var(--nq-red);
+  color: #fff;
+}
+
+.createBtn:hover:not(:disabled) {
+  background: var(--nq-red-dark);
+}
+
+.createBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ---------- Layout ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.card {
+  padding: 18px 16px 20px;
+}
+
+.cardTitle {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nq-label);
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.twoFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* ---------- Fields ---------- */
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nq-label);
+}
+
+.input,
+.discountSelect,
+.discountInput {
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--nq-border);
+  border-radius: 10px;
+  background: var(--nq-field-bg);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--nq-text);
+}
+
+.input::placeholder,
+.discountInput::placeholder {
+  color: var(--nq-muted);
+}
+
+.input:disabled {
+  background: #f1f5f9;
+  color: var(--nq-muted);
+  cursor: not-allowed;
+}
+
+select.input {
+  cursor: pointer;
+}
+
+.input:focus-visible,
+.discountSelect:focus-visible,
+.discountInput:focus-visible,
+.backBtn:focus-visible,
+.cancelBtn:focus-visible,
+.createBtn:focus-visible,
+.serviceBtn:focus-visible,
+.addCustomBtn:focus-visible,
+.removeBtn:focus-visible,
+.comboItem:focus-visible {
+  outline: 2px solid var(--nq-blue);
+  outline-offset: 1px;
+}
+
+.inputError {
+  border-color: var(--nq-red);
+}
+
+.fieldError {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--nq-red);
+}
+
+.hint {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--nq-muted);
+}
+
+/* ---------- Searchable select ---------- */
+.combo {
+  position: relative;
+}
+
+.comboList {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid var(--nq-border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.comboItem {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  color: var(--nq-text);
+  cursor: pointer;
+}
+
+.comboItem:hover {
+  background: #f1f5f9;
+}
+
+.comboItemActive {
+  background: #eff6ff;
+  color: var(--nq-blue);
+  font-weight: 600;
+}
+
+.comboClear {
+  color: var(--nq-muted);
+  font-size: 12px;
+}
+
+.comboEmpty {
+  padding: 10px;
+  font-size: 12px;
+  color: var(--nq-muted);
+}
+
+/* ---------- Service buttons ---------- */
+.serviceRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.serviceBtn {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--nq-border);
+  border-radius: 10px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.serviceBtn:hover {
+  background: #f8fafc;
+}
+
+.serviceBtnActive {
+  border: 2px solid var(--nq-blue);
+  background: #eff6ff;
+  color: var(--nq-blue);
+}
+
+/* ---------- Custom packages ---------- */
+.customBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #eef1f5;
+  border-radius: 10px;
+  background: #fafbfc;
+}
+
+.customHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.customTitle {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nq-label);
+}
+
+.removeBtn {
+  padding: 2px 4px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--nq-red);
+  cursor: pointer;
+}
+
+.addCustomBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nq-blue);
+  cursor: pointer;
+}
+
+.addCustomBtn:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Summary ---------- */
+.discountRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--nq-border);
+  border-bottom: 1px solid var(--nq-border);
+}
+
+.discountLabel {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.discountSelect {
+  width: 64px;
+  height: 32px;
+  padding: 0 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.discountInput {
+  width: 96px;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.summaryList {
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  font-size: 12px;
+  color: #475569;
+}
+
+.summaryRow dt,
+.summaryRow dd {
+  margin: 0;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 10px;
+  padding-top: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.totalRow strong {
+  font-size: 18px;
+  color: var(--nq-red);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 991px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .page {
+    padding: 12px;
+  }
+
+  .headerCard {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 16px;
+  }
+
+  .headerActions {
+    justify-content: flex-end;
+  }
+
+  .cancelBtn,
+  .createBtn {
+    flex: 1;
+  }
+
+  .twoFields {
+    grid-template-columns: 1fr;
+  }
+
+  .serviceRow {
+    grid-template-columns: 1fr;
+  }
+}
+.lineItems {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #eef0f3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lineItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #374151;
+}
+.lineName {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.linePrice {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #111827;
+  white-space: nowrap;
+}
+.matchBox { border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; background: #f9fafb; display: flex; flex-direction: column; gap: 8px; margin-top: 15px; }
+.matchHeader { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; color: #4b5563; }
+.matchAuto { font-size: 10px; font-weight: 700; letter-spacing: 0; color: #16a34a; }
+.matchWarn { margin: 0; font-size: 11px; color: #b45309; }
+.matchItem { width: 100%; text-align: left; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.matchItemActive { border: 1.5px solid #34d399; background: #ecfdf5; }
+.matchTop { display: flex; justify-content: space-between; align-items: center; }
+.matchName { font-size: 12px; font-weight: 700; color: #111827; }
+.matchCode { font-size: 10px; font-weight: 600; color: #9ca3af; font-family: ui-monospace, monospace; }
+.matchMeta { font-size: 10px; color: #6b7280; }
+.matchMeta b { color: #111827; font-weight: 700; }
+.matchGap { display: inline-block; width: 12px; }
+.matchNew {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px dashed #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1D4ED8;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+/* when "Create New Customer" is selected: blue, like your design */
+.matchNewActive {
+  border: 1px dashed #3b82f6;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+}

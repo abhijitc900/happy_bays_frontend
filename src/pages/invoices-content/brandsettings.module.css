@@ -1,0 +1,290 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 4px 0 40px;
+}
+
+/* ─── Tabs ───────────────────────────────────────────────────────────────── */
+.tabBar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+.tab {
+  padding: 10px 18px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1.5px;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.tab:hover {
+  color: #1e293b;
+}
+
+.tabActive {
+  color: #c81c30;
+  border-bottom-color: #c81c30;
+  font-weight: 600;
+}
+
+/* ─── Brand header ───────────────────────────────────────────────────────── */
+.brandHeader {
+  display: flex;
+  align-items: center;
+  background: #f9fafb;
+  border-radius: 10px;
+  gap: 12px;
+  padding: 15px;
+  margin: 15px 0px;
+}
+
+.brandLogo {
+  max-width: 100px;
+  height: auto;
+  max-height: 60px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.brandName {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.03em;
+}
+
+/* ─── Form layout ────────────────────────────────────────────────────────── */
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ─── Label ──────────────────────────────────────────────────────────────── */
+.label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.required {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* ─── Input ──────────────────────────────────────────────────────────────── */
+.input {
+  width: 100%;
+  padding: 8px 11px;
+  font-size: 12px;
+  color: #1e293b;
+  background: #fbf9fa;
+  border: 1px solid #ebe6e7;
+  border-radius: 8px;
+  outline: none;
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.input::placeholder {
+  color: #94a3b8;
+}
+
+.inputError {
+  border-color: #ef4444 !important;
+  background: #fff7f7 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 60px;
+  line-height: 1.5;
+}
+
+/* ─── Field error ─────────────────────────────────────────────────────────── */
+.fieldError {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: #ef4444;
+  font-weight: 500;
+  margin: 4px 0 0;
+  padding: 3px 8px;
+  background: #fef2f2;
+  border-radius: 5px;
+  border-left: 3px solid #ef4444;
+}
+
+.fieldError::before {
+  content: "⚠";
+  font-size: 10px;
+}
+
+/* ─── Divider ─────────────────────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid #f1f5f9;
+  margin: 4px 0;
+}
+
+/* ─── Save bar ────────────────────────────────────────────────────────────── */
+.saveBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #e8ecf2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 16px;
+}
+
+.saveHint {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 0;
+  flex: 1;
+}
+
+.saveBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #c81c30;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.saveBtn:hover:not(:disabled) {
+  background: #a8152a;
+}
+.saveBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── Loading ─────────────────────────────────────────────────────────────── */
+.loadingState {
+  text-align: center;
+  padding: 40px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* ─── Card ───────────────────────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #e8ecf2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #101828;
+  margin: 0;
+  font-family: var(--font-barlow);
+}
+
+.cardDesc {
+  font-size: 11px;
+  color: #94a3b8;
+  margin: 0px 0px 10px 0px;
+  line-height: 1.5;
+}
+
+.cardDesc strong {
+  color: #374151;
+}
+
+/* ─── Service defaults ───────────────────────────────────────────────────── */
+.serviceDefaults {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.serviceDefaultRow {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.serviceDefaultLabel {
+  font-size: 11px;
+  color: #696969;
+  font-weight: 500;
+}
+
+.serviceDefaultSelect {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #1e293b;
+  background: #fbf9fa;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.serviceDefaultSelect:focus {
+  border-color: #6366f1;
+}
+
+
+@media (max-width: 767px){
+  .wrap{max-width: 100%;}
+  .tab{font-size: 13px; padding: 7px 12px;}
+  .tabBar{white-space: nowrap; overflow-y: auto;}
+  .serviceDefaultRow{grid-template-columns: 100px 1fr; gap: 10px;}
+}
+@media (max-width: 575px){
+  .tab{font-size: 13px; padding: 6px 8px;}
+  .brandLogo{max-width: 80px; max-height: 50px;}
+}
+@media (max-width: 480px){
+  .serviceDefaultRow{grid-template-columns: 1fr; gap: 4px;}
+  .grid2{gap: 10px;}
+}
